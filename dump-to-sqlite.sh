@@ -118,9 +118,8 @@ CREATE INDEX MonthlyTotalCovering ON total_monthly (term_len, attr, day, hits, a
 CREATE INDEX YearlyTotalCovering ON total_yearly (term_len, attr, day, hits, authors);
 CREATE INDEX YearlyByHits ON yearly (attr ASC, hits DESC, term_id) WHERE day = 0;
 
-pragma journal_mode = delete;
+PRAGMA journal_mode = delete;
 PRAGMA page_size = 1024;
-PRAGMA optimize;
 
 VACUUM;
 ANALYZE;
