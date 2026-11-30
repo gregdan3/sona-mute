@@ -4,6 +4,7 @@ from typing import NotRequired, TypedDict, cast, override
 from datetime import UTC, datetime
 from collections.abc import Generator
 from urllib.parse import urlparse
+from uuid import UUID, uuid5
 
 # LOCAL
 from sonamute.log import LOG
@@ -77,6 +78,10 @@ def format_comment_content(comment: LiveJournalComment) -> str:
         content += subject + "\n\n"
     content += comment["body"]
     return content
+
+
+def construct_comment_id(platform_id: int, post_id: int, comment_id: int) -> UUID:
+    return uuid5(int_to_uuid(platform_id), f"comment:{post_id}:{comment_id}")
 
 
 class LiveJournalFetcher(FileFetcher):
@@ -169,8 +174,18 @@ class LiveJournalFetcher(FileFetcher):
                 if comment.get("deleted"):
                     continue
 
-                comment_id = int_to_uuid(comment["id"])
-                if self.seen(comment_id, community["id"]):
+                # TODO: is that right?
+                # i'm not sure how comments are namespaced.
+                # they _seem_ to be namespaced by the post
+                # evidenced by tokipona/376, with a comment sharing the post's id
+                # but it also seems like they might be namespaced by the blog?
+                # so posts and comments would have totally independent IDs as a result
+                comment_id = construct_comment_id(
+                    self.platform["id"],
+                    post_id.int,
+                    comment["id"],
+                )
+                if self.seen(comment_id):
                     continue
 
                 comment_content = format_comment_content(comment)
