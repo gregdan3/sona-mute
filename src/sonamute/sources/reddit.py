@@ -214,7 +214,9 @@ class RedditFetcher(FileFetcher):
     def get_files(self) -> Generator[RedditJSON, None, None]:
         for root, _, files in os.walk(self.root):
             for filename in files:
-                if ("comments" not in filename) and ("submissions" not in filename):
+                if (
+                    ("comments" not in filename) and ("submissions" not in filename)
+                ) or not (filename.endswith(".jsonl")):
                     LOG.debug(f"Ignoring reddit file {root}/{filename}; wrong name")
                     continue
                 if filename.endswith(".zst"):
