@@ -18,6 +18,7 @@ from sonamute.sources.discord import DiscordFetcher
 from sonamute.sources.generic import PlatformFetcher
 from sonamute.sources.youtube import YouTubeFetcher
 from sonamute.sources.telegram import TelegramFetcher
+from sonamute.sources.livejournal import LiveJournalFetcher
 
 CONSOLE = Console()
 
@@ -28,6 +29,7 @@ SOURCES: dict[str, type[PlatformFetcher]] = {
     "youtube": YouTubeFetcher,
     "forum": ForumFetcher,
     "poki": PokiLapoFetcher,
+    "livejournal": LiveJournalFetcher,
 }
 
 

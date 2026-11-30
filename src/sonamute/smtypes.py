@@ -66,14 +66,16 @@ class KnownPlatforms(IntEnum):
 
     Discord = 1  # supported
     Telegram = 2  # supported
-    # Facebook = 3
+    Facebook = 3
     Reddit = 4  # supported
     YouTube = 5  # supported
-    # Twitter = 6
-    # Instagram = 7
-    # Tumblr = 8
-    # Mastodon = 9
-    # Cohost = 10
+    Twitter = 6
+    Instagram = 7
+    Tumblr = 8
+    Mastodon = 9
+    Cohost = 10
+    PillowFort = 11
+    LiveJournal = 12  # supported
     Forum = 100  # generic
     # NOTE: includes Yahoo Groups, kulupu.pona.la, and forums.tokipona.org
 
