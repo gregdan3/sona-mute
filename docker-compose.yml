@@ -30,6 +30,8 @@ services:
       MB_DB_DBNAME: metabase
       MB_DB_USER: ${METABASE_USER}
       MB_DB_PASS: ${METABASE_PASSWORD}
+      MB_AGGREGATED_QUERY_ROW_LIMIT: 20000
+      MB_UNAGGREGATED_QUERY_ROW_LIMIT: 10000
     depends_on:
       postgres:
         condition: service_healthy
